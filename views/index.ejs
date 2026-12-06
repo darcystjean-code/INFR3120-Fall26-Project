@@ -1,28 +1,75 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <%- include('partials/header.ejs') %>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-    <a href="/activities/new" class="btn btn-primary">Post an Activity</a>
-    <section>
-      <h2>Activities</h2>
-      <% if (activities.length === 0) { %>
-        <p>No activities posted yet.</p>
-        <% } %>
-        <div class="activity-grid">
-          <% for (var i = 0; i < activities.length; i++) { %>
-            <%- include('activity-card', { activity: activities[i] }) %>
-          <% } %>
+<%- include('partials/header') %>
+
+<!-- Full-Width Splash Banner -->
+<section class="splash-hero text-white py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge rounded-pill bg-teal-soft text-teal px-3 py-2 mb-3 fw-semibold">
+          <i class="fa-solid fa-database me-1"></i> Live MongoDB-Powered Online Directory
+        </span>
+        <h1 class="display-4 fw-bold lh-sm mb-3">
+          Campus Activity Board
+        </h1>
+        <p class="lead text-white-75 mb-4">
+          Find activites by date, location, time and many other filters.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/activities" class="btn btn-teal btn-lg px-4 fw-semibold shadow-sm">
+            <i class="fa-solid fa-magnifying-glass me-2"></i> explore activities
+          </a>
+          <a href="/activities/new" class="btn btn-outline-light btn-lg px-4">
+            <i class="fa-solid fa-circle-plus me-2"></i> Post an Activity
+          </a>
         </div>
-    </section>
-  </body>
-  <div>
-      <!--Calls the footer partial-->
-      <%- include('partials/footer.ejs') %>
+      </div>
+
+      <!-- Splash Quick-Stats Card -->
+      <div class="col-lg-5">
+        <div class="card splash-card border-0 shadow-lg p-4">
+          <h5 class="fw-bold text-dark mb-3">
+            <i class="fa-solid fa-chart-simple text-teal me-2"></i> Activity Snapshot
+          </h5>
+          <div class="d-flex align-items-center justify-content-between p-3 rounded bg-light mb-3">
+            <span class="text-muted fw-semibold">Posted Activities</span>
+            <span class="fs-3 fw-bold text-teal"><%= totalActivities %></span>
+          </div>
+          <ul class="list-unstyled mb-0 text-secondary small">
+            <li class="mb-2"><i class="fa-solid fa-check-circle text-teal me-2"></i> view each activity by date, start time and location</li>
+            <li class="mb-2"><i class="fa-solid fa-check-circle text-teal me-2"></i> Instant Create, Edit, and Confirmed Delete</li>
+            <li><i class="fa-solid fa-check-circle text-teal me-2"></i> Backed by MongoDB Atlas &amp; Mongoose</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
-</html>
+</section>
+
+<!-- Feature Highlights Section -->
+<section class="container my-5">
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 directory-feature-card">
+        <div class="feature-icon mx-auto mb-3"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h5 class="fw-bold">Find an Activity</h5>
+        <p class="text-muted small mb-0">see what other students have posted.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 directory-feature-card">
+        <div class="feature-icon mx-auto mb-3"><i class="fa-solid fa-pen-to-square"></i></div>
+        <h5 class="fw-bold">Post an activity</h5>
+        <p class="text-muted small mb-0">Give your activity a title and description, then fill out other fields to register the activity.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm p-4 directory-feature-card">
+        <div class="feature-icon mx-auto mb-3"><i class="fa-solid fa-location-dot"></i></div>
+        <h5 class="fw-bold">Indoor or Outdoor</h5>
+        <p class="text-muted small mb-0">Each Activity is categorized as either indoor or outdoor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

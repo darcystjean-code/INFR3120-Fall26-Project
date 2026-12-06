@@ -1,15 +1,96 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+/* Custom  Theme for TechPulse - Assignment 3 */
+
+:root {
+  --slate-dark: #0f172a;
+  --slate-mid: #1e293b;
+  --teal-accent: #14b8a6;
+  --teal-hover: #0d9488;
+  --bg-page: #f1f5f9;
 }
 
-a {
-  color: #00B7FF;
+body {
+  background-color: var(--bg-page);
+  color: #1e293b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-.activity-card {
-  border: 1px solid #ccc;
-  border-radius: 9px;
-  padding: 16px;
-  margin: 12px 0;
-  max-width: 360px;
+
+/* Navbar & Footer */
+.directory-navbar {
+  background-color: var(--slate-dark);
+}
+
+.directory-footer {
+  background-color: var(--slate-dark);
+  border-top: 3px solid var(--teal-accent);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--teal-accent);
+  color: var(--slate-dark);
+}
+
+/* Splash Hero Section */
+.splash-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #115e59 100%);
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.bg-teal-soft {
+  background-color: rgba(20, 184, 166, 0.16);
+}
+
+.text-teal {
+  color: var(--teal-accent) !important;
+}
+
+/* Primary Teal Buttons */
+.btn-teal {
+  background-color: var(--teal-accent);
+  border-color: var(--teal-accent);
+  color: #ffffff;
+}
+
+.btn-teal:hover {
+  background-color: var(--teal-hover);
+  border-color: var(--teal-hover);
+  color: #ffffff;
+}
+
+/* Directory Cards */
+.directory-card {
+  border-top: 4px solid var(--teal-accent) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.directory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.12) !important;
+}
+
+.bg-category {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Feature Icons on Splash Page */
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: rgba(20, 184, 166, 0.12);
+  color: var(--teal-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
 }
