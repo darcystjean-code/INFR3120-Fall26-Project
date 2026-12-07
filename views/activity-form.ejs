@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post an Activity</title>
-</head>
-<body>
-    <%- include('partials/header.ejs') %>
-    <h1>Post an Activity</h1>
+<%- include('partials/header') %>
+<section class="container py-5">
+    <h1><%= title %></h1>
     <form action="/activities" method="post">
         <div class="form-group">
         <p>
@@ -37,19 +30,15 @@
         </p>
         <p>
             <label for="setting">Indoor or Outdoor</label>
-            <select id="setting" name="setting" required>
+            <select id="setting" name="setting" class="form-control" required>
                 <option value="">Choose one</option>
                 <option value="indoor">Indoor</option>
                 <option value="outdoor">Outdoor</option>
             </select>
         </p>
-        <button type="submit" class="btn btn-primary">Post Activity</button>
+        <button type="submit" class="btn btn-teal">Post Activity</button>
         </div>
     </form>
-    <a href="/" class="btn btn-primary">Back To The Activity Board</a>
-</body>
-<div class="fixed-bottom">
-    <!--Calls the footer partial-->
-    <%- include('partials/footer.ejs') %>
-</div>
-</html>
+    <a href="/activities">Back to the Activity Board</a>
+    </section> 
+<%- include('partials/footer') %>

@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm p-4 p-md-5">
+        <h2 class="fw-bold mb-1"><i class="fa-solid fa-circle-plus text-teal me-2"></i> Add New Directory Listing</h2>
+        <p class="text-muted mb-4">Fill in the service details below to publish a new entry to MongoDB.</p>
+
+        <% if (error) { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/directory/add">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="serviceName" class="form-label fw-semibold">Service Title</label>
+              <input type="text" class="form-control" id="serviceName" name="serviceName" placeholder="e.g., Home Network Setup" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="category" class="form-label fw-semibold">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <option value="Hardware Repair">Hardware Repair</option>
+                <option value="Network & Wi-Fi">Network & Wi-Fi</option>
+                <option value="Cybersecurity Audit">Cybersecurity Audit</option>
+                <option value="OS & Malware Removal">OS & Malware Removal</option>
+                <option value="Cloud & DevOps">Cloud & DevOps</option>
+                <option value="General IT Support">General IT Support</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="providerName" class="form-label fw-semibold">Technician / Provider Name</label>
+              <input type="text" class="form-control" id="providerName" name="providerName" placeholder="e.g., Emmanuel Okpara" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="location" class="form-label fw-semibold">Location / Service Area</label>
+              <input type="text" class="form-control" id="location" name="location" placeholder="e.g., Oshawa, ON / Remote" required>
+            </div>
+
+            <div class="col-md-4">
+              <label for="hourlyRate" class="form-label fw-semibold">Hourly Rate ($ CAD)</label>
+              <input type="number" class="form-control" id="hourlyRate" name="hourlyRate" min="0" step="1" placeholder="50" required>
+            </div>
+
+            <div class="col-md-4">
+              <label for="availability" class="form-label fw-semibold">Availability</label>
+              <select class="form-select" id="availability" name="availability">
+                <option value="Available">Available</option>
+                <option value="Limited">Limited</option>
+                <option value="Booked">Booked</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="contactEmail" class="form-label fw-semibold">Contact Email</label>
+              <input type="email" class="form-control" id="contactEmail" name="contactEmail" placeholder="name@example.com" required>
+            </div>
+
+            <div class="col-12">
+              <label for="description" class="form-label fw-semibold">Service Description</label>
+              <textarea class="form-control" id="description" name="description" rows="4" placeholder="Describe what is included in this service..." required></textarea>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <a href="/directory" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-teal px-4 fw-semibold">
+              <i class="fa-solid fa-floppy-disk me-1"></i> Publish Listing
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
