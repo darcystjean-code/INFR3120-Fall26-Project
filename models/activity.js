@@ -7,7 +7,7 @@ const activitySchema = new mongoose.Schema({
     startTime: String,
     duration: Number,
     location: String,
-    setting: String
+    setting: String  
 });
 
 module.exports = mongoose.model('Activity', activitySchema);

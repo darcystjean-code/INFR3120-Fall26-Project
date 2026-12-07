@@ -1,4 +1,6 @@
 const Listing = require('../models/Listing');
+const Activity = require('../models/activity');
+
 
 // READ: Display all listings from MongoDB (with optional search/category filter)
 exports.getAllListings = async (req, res) => {
@@ -86,9 +88,9 @@ exports.createListing = async (req, res) => {
 // UPDATE: Find an existing listing by ID and populate the Edit form
 exports.showEditForm = async (req, res) => {
   try {
-    const listing = await Listing.findById(req.params.id);
+    const listing = await Activity.findById(req.params.id);
     if (!listing) {
-      return res.redirect('/directory');
+      return res.redirect('/activities');
     }
 
     res.render('directory/edit', {
@@ -98,8 +100,8 @@ exports.showEditForm = async (req, res) => {
       error: null
     });
   } catch (error) {
-    console.error('Error loading listing for edit:', error);
-    res.redirect('/directory');
+    console.error('Error loading activity for edit:', error);
+    res.redirect('/activities');
   }
 };
 
@@ -107,46 +109,44 @@ exports.showEditForm = async (req, res) => {
 exports.updateListing = async (req, res) => {
   try {
     const {
-      serviceName,
-      category,
-      providerName,
+      title,
+      description,
+      date,
+      startTime,
+      duration,
       location,
-      hourlyRate,
-      contactEmail,
-      availability,
-      description
+      setting,
     } = req.body;
 
     // Update record by MongoDB _id with schema validation enabled
-    await Listing.findByIdAndUpdate(
+    await Activity.findByIdAndUpdate(
       req.params.id,
       {
-        serviceName,
-        category,
-        providerName,
+        title,
+        description,
+        date,
+        startTime,
+        duration,
         location,
-        hourlyRate,
-        contactEmail,
-        availability,
-        description
+        setting
       },
       { runValidators: true }
     );
 
-    res.redirect('/directory');
+    res.redirect('/activities');
   } catch (error) {
     console.error('Error updating listing:', error);
-    res.redirect('/directory');
+    res.redirect('/activities');
   }
 };
 
 // DELETE: Permanently delete a listing after user confirms
 exports.deleteListing = async (req, res) => {
   try {
-    await Listing.findByIdAndDelete(req.params.id);
-    res.redirect('/directory');
+    await Activity.findByIdAndDelete(req.params.id);
+    res.redirect('/activities');
   } catch (error) {
     console.error('Error deleting listing:', error);
-    res.redirect('/directory');
+    res.redirect('/activities');
   }
 };

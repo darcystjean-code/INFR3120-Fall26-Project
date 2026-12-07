@@ -41,11 +41,29 @@
                 <i class="fa-solid fa-calendar me-1"></i> Activities
               </a>
             </li>
-            <li class="nav-item ms-lg-2">
-              <a class="btn btn-teal btn-sm px-3 fw-semibold" href="/activities/new">
-                <i class="fa-solid fa-plus me-1"></i> Post an Activity
-              </a>
-            </li>
+            <% if (typeof cookieExists === 'undefined' || cookieExists === false) { %>
+              <li class="nav-item">
+                <a class="nav-link <%= activePage === 'login' ? 'active fw-semibold' : '' %>" href="/users/login">
+                  <i class="fa-solid me-1"></i> Login
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link <%= activePage === 'signup' ? 'active fw-semibold' : '' %>" href="/users/signup">
+                  <i class="fa-solid me-1"></i> Sign Up
+                </a>
+              </li>
+            <% } else { %>
+              <li class="nav-item ms-lg-2">
+                <a class="btn btn-teal btn-sm px-3 fw-semibold" href="/activities/new">
+                  <i class="fa-solid fa-plus me-1"></i> Post an Activity
+                </a>
+              </li>
+              <li class="nav-item ms-lg-2">
+                <a class="btn btn-teal btn-sm fw-semibold" href="/users/logout">
+                  <i class="fa-solid"></i> Log Out
+                </a>
+              </li>
+            <% } %>
           </ul>
         </div>
       </div>
