@@ -8,7 +8,7 @@
       <p class="text-muted mb-0">Showing <strong><%= activities.length %></strong> active listing<%= activities.length === 1 ? '' : 's' %> from MongoDB.</p>
     </div>
     <a href="/activities/new" class="btn btn-teal fw-semibold px-4">
-      <i class="fa-solid fa-plus me-1"></i> Add New Listing
+      <i class="fa-solid fa-plus me-1"></i> Add New Activity
     </a>
   </div>
 
@@ -51,7 +51,7 @@
                 </div>
               </div>
             </div>
-
+            <% if (cookieExists === true) { %>
             <!-- Update & Delete Action Buttons -->
             <div class="card-footer bg-white border-top-0 d-flex gap-2 pb-3 px-3">
               <a href="/activities/edit/<%= item._id %>" class="btn btn-outline-primary btn-sm flex-grow-1">
@@ -68,6 +68,7 @@
                 <i class="fa-solid fa-trash me-1"></i> Delete
               </button>
             </div>
+            <% } %>
           </div>
         </div>
       <% }) %>
@@ -87,7 +88,7 @@
       </div>
       <div class="modal-body">
         <p class="mb-0">
-          Are you sure you want to permanently delete <strong id="deleteItemName">this activity</strong>? This action cannot be undone.
+          Are you sure you want to permanently delete this activity? This action cannot be undone.<strong hidden id="deleteItemName"></strong>
         </p>
       </div>
       <div class="modal-footer">

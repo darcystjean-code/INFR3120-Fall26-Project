@@ -41,6 +41,7 @@
                 <i class="fa-solid fa-calendar me-1"></i> Activities
               </a>
             </li>
+            <!-- If the user isnt logged in, show the login and sign up buttons -->
             <% if (typeof cookieExists === 'undefined' || cookieExists === false) { %>
               <li class="nav-item">
                 <a class="nav-link <%= activePage === 'login' ? 'active fw-semibold' : '' %>" href="/users/login">
@@ -52,6 +53,7 @@
                   <i class="fa-solid me-1"></i> Sign Up
                 </a>
               </li>
+              <!-- If the user is logged in, show the post activity and log out buttons-->
             <% } else { %>
               <li class="nav-item ms-lg-2">
                 <a class="btn btn-teal btn-sm px-3 fw-semibold" href="/activities/new">
