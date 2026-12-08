@@ -24,8 +24,8 @@ router.get('/new', async function(req, res) {
     });
     }
     });
-// save the submitted activity and return to the activity list
 
+// save the submitted activity and return to the activity list
 router.post('/', async function(req, res, next) {
     try {
         var activity = new Activity({

@@ -55,6 +55,7 @@ router.post('/login', async function(req, res, next) {
   }
 });
 
+// deletes the user_info cookie and bring the user back to the home page
 router.get('/logout', async function(req, res, next) {
   res.clearCookie('user_info');
   res.redirect('/');

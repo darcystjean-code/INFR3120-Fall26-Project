@@ -1,4 +1,3 @@
-const Listing = require('../models/Listing');
 const Activity = require('../models/activity');
 
 
@@ -105,7 +104,7 @@ exports.showEditForm = async (req, res) => {
   }
 };
 
-// UPDATE: Update the listing document in MongoDB
+// UPDATE: Update the activity document in MongoDB
 exports.updateListing = async (req, res) => {
   try {
     const {
@@ -140,7 +139,7 @@ exports.updateListing = async (req, res) => {
   }
 };
 
-// DELETE: Permanently delete a listing after user confirms
+// DELETE: Permanently delete an activity after user confirms
 exports.deleteListing = async (req, res) => {
   try {
     await Activity.findByIdAndDelete(req.params.id);
