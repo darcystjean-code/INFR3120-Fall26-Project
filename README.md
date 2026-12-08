@@ -1,7 +1,8 @@
 original techplus Directory from EMMY2005TECH used to build the final part of this project 
 current group repo : https://github.com/darcystjean-code/INFR3120-Fall26-Project 
 Github repo: https://github.com/EMMY2005TECH/Assignment-3
-Live webpage hosted using Render: https://assignment-3-p6w1.onrender.com/
+Live webpage hosted using Render: https://infr3120-fall26-project-0jgx.onrender.com
+
 A full stack CRUD web directory built using node.js, expressJS, bootstrap5 and MongoDB Atlas.
 Allows user to discover, edit, publish and manage IT services using a responsive interface.
 Features:
